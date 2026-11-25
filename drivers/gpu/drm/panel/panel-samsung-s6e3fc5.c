@@ -661,6 +661,17 @@ static int s6e3fc5_probe(struct mipi_dsi_device *dsi)
 	ctx->dsc.initial_xmit_delay = 512;
 	ctx->dsc.convert_rgb = true;
 	ctx->dsc.mux_word_size = 48;
+	/*
+	 * Fill the parameters drm_dsc_compute_rc_parameters() leaves at zero,
+	 * so the PPS matches Google's static table byte for byte.
+	 */
+	drm_dsc_set_const_params(&ctx->dsc);
+	drm_dsc_set_rc_buf_thresh(&ctx->dsc);
+	ret = drm_dsc_setup_rc_params(&ctx->dsc, DRM_DSC_1_1_PRE_SCR);
+	if (ret)
+		return dev_err_probe(dev, ret, "failed to set up DSC RC parameters\n");
+	ctx->dsc.line_buf_depth = 9;
+	ctx->dsc.initial_scale_value = drm_dsc_initial_scale_value(&ctx->dsc);
 	ret = drm_dsc_compute_rc_parameters(&ctx->dsc);
 	if (ret)
 		return dev_err_probe(dev, ret, "failed to compute DSC parameters\n");
