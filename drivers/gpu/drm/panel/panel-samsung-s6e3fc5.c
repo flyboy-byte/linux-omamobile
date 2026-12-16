@@ -544,9 +544,18 @@ static int s6e3fc5_bl_update_locked(struct backlight_device *bl)
 static int s6e3fc5_bl_update_status(struct backlight_device *bl)
 {
 	struct s6e3fc5 *ctx = bl_get_data(bl);
+	int ret;
 
 	guard(mutex)(&ctx->lock);
-	return s6e3fc5_bl_update_locked(bl);
+	ret = s6e3fc5_bl_update_locked(bl);
+	/*
+	 * gs-dsim-cmd refuses packets until the display start service opens
+	 * its gate. Keep the requested level for that service to resend rather
+	 * than reporting a failure to systemd-backlight's boot restore.
+	 */
+	if (ret == -EPERM)
+		return 0;
+	return ret;
 }
 
 static const struct backlight_ops s6e3fc5_bl_ops = {
