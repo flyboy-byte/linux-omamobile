@@ -174,7 +174,7 @@
 		/* Match the stock WLAN allocation window for bench testing. */
 		wifi_dma_pool: wifi-dma-pool {
 			compatible = "restricted-dma-pool";
-			size = <0x2800000>;
+			size = <0x4000000>;
 			alignment = <0x0 0x400000>;
 			alloc-ranges = <0x0 0x80000000 0x80000000>;
 			status = "disabled";
