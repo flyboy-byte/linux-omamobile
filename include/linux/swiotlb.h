@@ -79,6 +79,7 @@ struct io_tlb_pool {
 	bool late_alloc;
 	unsigned int nareas;
 	unsigned int area_nslabs;
+	unsigned int segsize;
 	struct io_tlb_area *areas;
 	struct io_tlb_slot *slots;
 #ifdef CONFIG_SWIOTLB_DYNAMIC
