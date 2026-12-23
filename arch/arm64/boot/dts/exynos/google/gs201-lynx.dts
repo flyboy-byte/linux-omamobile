@@ -184,6 +184,8 @@
 		wifi_dma_pool: wifi-dma-pool {
 			compatible = "restricted-dma-pool";
 			size = <0x4000000>;
+			/* prototype: MHI asks for 512 KiB and ath11k for 2 MiB at once */
+			max-contiguous-size = <0x400000>;
 			alignment = <0x0 0x400000>;
 			alloc-ranges = <0x0 0x80000000 0x80000000>;
 			status = "disabled";
